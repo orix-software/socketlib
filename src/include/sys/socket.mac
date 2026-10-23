@@ -132,8 +132,8 @@
     BRK_TELEMON KERNEL_NETWORK_ROUTINES_NUMBER
 .endmacro
 
-.macro RECV socket, buffer
-    ;;@proto RECV socket, buffer
+.macro RECV socket, buffer, length
+    ;;@proto RECV socket, buffer, length
     ;;@brief Receive data from a socket, uses TR0 (see kernel routine for more information: https://orix-software.github.io/developer_manual/kernel/primitives/xrecv/)
     ;;@param socket The socket file descriptor
     ;;@param buffer The buffer to store the received data (address ex $abcd)

@@ -19,7 +19,7 @@ This library provides a BSD-style socket API for Orix OS, enabling network commu
 
 ### Hardware Requirements
 
-- Oric computer (Atmos, Stratos, Telestrat, or compatible)
+- Oric computer (Atmos with twilighte board)
 - Orix OS installed
 - CH395 Ethernet controller properly configured
 - Network infrastructure (router, DHCP server recommended)
@@ -517,66 +517,28 @@ The CH395 controller has the following characteristics:
 
 ```bash
 # Clone the repository
-git clone https://github.com/orix-software/socket-lib.git
-cd socket-lib
+git clone https://github.com/orix-software/socketlib.git
+cd socketlib
 
 # Configure (if needed)
-./configure
+bpm build
 
-# Build
-make
+
 
 # Build result
 # - socketlib.lib: Library file
 # - socketlib.tgz: Distribution package
 ```
 
-### Build Options
-
-- **DEBUG:** Set to enable debug output
-- **OPTIMIZE:** Set to enable optimizations
-- **CH395_PATH:** Path to CH395 header files
 
 ---
 
 ## Installation
 
-### Manual Installation
-
-1. Copy header files to your include directory:
-   ```bash
-   cp -r src/include/* /path/to/include/
-   ```
-
-2. Link with the socket library:
-   ```bash
-   orixcc -o myapp myapp.c -lsocket
-   ```
-
-### Using the Pre-built Library
-
-The pre-built library `socketlib.lib` can be used directly:
-
-```bash
-orixcc -o myapp myapp.c socketlib.lib
-```
-
----
-
-## Testing
-
-The repository includes test programs to verify functionality:
-
-### HTTP Client Test
-
-Location: `test/gethttp.c`
-
-This test creates a TCP socket, connects to a web server, sends an HTTP GET request, and displays the response.
 
 **Usage:**
 ```bash
-cd test
-orixcc -o gethttp gethttp.c -I../src/include
+ bpm run --bin gethttp
 ```
 
 **Note:** Requires DNS resolution or use direct IP addresses.

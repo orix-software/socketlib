@@ -2,6 +2,10 @@
 name = "gethttp"
 path_gethttp = "test/gethttp.c"
 
+[[bin]]
+name = "resolver"
+path_resolver = "test/resolver.c"
+
 [package]
 name = "socketlib"
 version = "2026.4"
