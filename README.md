@@ -30,7 +30,7 @@ This library provides a BSD-style socket API for Orix OS, enabling network commu
 
 **Source:** https://github.com/orix-software/socketlib
 
-**Version:** 2026.4 (see [VERSION](VERSION) file)
+**Version:** 2027.1 (see [VERSION](VERSION) file)
 
 **Build Status:** [![Build](https://github.com/orix-software/socketlib/actions/workflows/build.yml/badge.svg)](https://github.com/orix-software/socketlib/actions)
 

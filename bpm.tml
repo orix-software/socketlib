@@ -8,7 +8,7 @@ path_resolver = "test/resolver.c"
 
 [package]
 name = "socketlib"
-version = "2026.4"
+version = "2027.1"
 authors = [ "Jede",]
 license = "MIT OR Apache-2.0"
 edition = "2018"
