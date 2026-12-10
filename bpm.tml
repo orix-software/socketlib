@@ -4,7 +4,7 @@ path_gethttp = "test/gethttp.c"
 
 [[bin]]
 name = "resolver"
-path_resolver = "test/resolver.c"
+path_resolver = "test/resolver/src/resolver.c"
 
 [package]
 name = "socketlib"
