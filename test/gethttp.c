@@ -3,7 +3,7 @@
 #include <string.h>
 #include <unistd.h>
 #include "../src/include/sys/socket.h"
-#include "arpa/inet.h"
+#include <arpa/inet.h>
 #include "inetextend.h"
 
 #define BUFFER_SIZE 1024
