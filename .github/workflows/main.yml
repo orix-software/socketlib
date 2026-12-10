@@ -216,6 +216,11 @@ jobs:
             export CC65_HOME=${GITHUB_WORKSPACE}/cc65
             export PATH=$PATH:../bpm/src/:${CC65_HOME}/bin
             cl65 -V
+            # zx02 is needed by bpm publish to build the .opk package (not available with apt)
+            git clone --depth 1 https://github.com/dmsc/zx02.git ../zx02
+            make -C ../zx02
+            export PATH=$PATH:$(realpath ../zx02/build)
+            which zx02
             echo "Branch : $BRANCH_NAME"
             if [ "$BRANCH_NAME" = "master" -o "$BRANCH_NAME" = "main" ]; then echo "Publishing official version (branch $BRANCH_NAME)"; bpm --force-update -V; echo "Now publish"; bpm publish --official; else echo "Publishing alpha version (branch $BRANCH_NAME)"; bpm publish --alpha; fi
             echo "BPM_FOUND=True" >> $GITHUB_OUTPUT
