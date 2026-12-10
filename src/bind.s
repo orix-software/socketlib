@@ -1,5 +1,5 @@
 .include "telestrat.inc"
-.include "../dependencies/orix-sdk/macros/SDK_print.mac"
+.include "SDK_print.mac"
 .include "ch395.inc"
 
 .export bind
@@ -10,7 +10,7 @@
 .import ch395_tcp_listen_sn
 
 .proc bind
-    ;;@brief Bind sockets
+    ;;@brief Bind sockets (does not work : WIP)
     ;;@inputX Socket id
     ;;@inputA Low byte of port
     ;;@inputY High byte of port

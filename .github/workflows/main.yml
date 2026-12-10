@@ -80,6 +80,7 @@ jobs:
       - name: Prepare environment for oricutron
         if: steps.cache-sdk.outputs.cache-hit != 'true'
         run: |
+          sudo apt-get update
           sudo apt-get install -y xvfb libgtk-3-0 libgtk-3-dev libsdl1.2debian libsdl1.2-dev
           git clone https://github.com/pete-gordon/oricutron.git
           cd oricutron && make && pwd && cd .. && ls -l && echo ${GITHUB_WORKSPACE}
@@ -151,6 +152,7 @@ jobs:
             bpm --force-update --replace-for-new-project
             echo Using bpm ...
             bpm --force-update build
+            bpm build
           else
             CC65_HOME=${GITHUB_WORKSPACE}/../cc65 make
           fi
