@@ -152,6 +152,7 @@ jobs:
             bpm --force-update --replace-for-new-project
             echo Using bpm ...
             bpm --force-update build
+            bpm install
             bpm build
           else
             CC65_HOME=${GITHUB_WORKSPACE}/../cc65 make
