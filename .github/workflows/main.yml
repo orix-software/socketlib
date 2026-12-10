@@ -216,7 +216,7 @@ jobs:
             export PATH=$PATH:../bpm/src/:${CC65_HOME}/bin
             cl65 -V
             echo "Branch : $BRANCH_NAME"
-            if [ "$BRANCH_NAME" = "master" -o "$BRANCH_NAME" = "main" ]; then bpm --force-update -V; bpm --force-update publish --official; else bpm publish --alpha; fi
+            if [ "$BRANCH_NAME" = "master" -o "$BRANCH_NAME" = "main" ]; then echo "Publishing official version (branch $BRANCH_NAME)"; bpm --force-update -V; bpm --force-update publish --official; else echo "Publishing alpha version (branch $BRANCH_NAME)"; bpm publish --alpha; fi
             echo "BPM_FOUND=True" >> $GITHUB_OUTPUT
           fi
 
