@@ -205,11 +205,19 @@ jobs:
 
       - name: Upload if bpm
         id: bpm_upload
+        env:
+          # secrets.HASH and BRANCH_NAME are only defined in the "upload" job, not here
+          hash: ${{ secrets.HASH }}
+          BRANCH_NAME: ${{ github.ref_name }}
         run: |
           if [ -f "bpm.tml" ]; then
             export BPM_PUBLISH_KEY=$hash
-            export PATH=$PATH:../bpm/src/:${GITHUB_WORKSPACE}/../cc65/bin
-            if [ "$BRANCH_NAME" = "master" -o "$BRANCH_NAME" = "main" ]; then bpm --force-update -V;--force-update publish --official; else bpm publish --alpha; fi
+            # cc65 was moved back into the workspace by the "Post compilation" step (for the cache)
+            export CC65_HOME=${GITHUB_WORKSPACE}/cc65
+            export PATH=$PATH:../bpm/src/:${CC65_HOME}/bin
+            cl65 -V
+            echo "Branch : $BRANCH_NAME"
+            if [ "$BRANCH_NAME" = "master" -o "$BRANCH_NAME" = "main" ]; then bpm --force-update -V; bpm --force-update publish --official; else bpm publish --alpha; fi
             echo "BPM_FOUND=True" >> $GITHUB_OUTPUT
           fi
 
